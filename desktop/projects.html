@@ -46,6 +46,9 @@
 <a class="win-back" href="../" data-close aria-label="Volver al escritorio" data-label-desk="Volver al escritorio" data-label-list="Volver a la lista"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver</span></a>
 <span class="win-ico"><img class="pi" src="../assets/img/app-projects.webp" width="256" height="256" alt="" decoding="async"></span><h1 class="win-title" id="w-projects-t" lang="en">/Projects</h1>
 <a class="win-link" href="https://github.com/xDaliK" target="_blank" rel="noopener"><b>GitHub xDaliK</b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>
+<div class="win-search" data-search hidden>
+<input type="search" id="q-projects" placeholder="Buscar..." aria-label="Buscar" autocomplete="off" spellcheck="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+</div>
 <div class="win-ctl">
 <button type="button" class="win-btn" data-minimise aria-expanded="true" aria-label="Minimizar" data-label-off="Minimizar" data-label-on="Restaurar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16h14"/></svg></button>
 <button type="button" class="win-btn" data-maximise aria-pressed="false" aria-label="Maximizar" data-label-off="Maximizar" data-label-on="Restaurar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg></button>
@@ -54,9 +57,6 @@
 </header>
 <div class="win-body body-panes">
 <nav class="win-nav" aria-labelledby="w-projects-t">
-<div class="win-search" data-search hidden>
-<input type="search" id="q-projects" placeholder="Buscar..." aria-label="Buscar" autocomplete="off" spellcheck="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
-</div>
 <div class="nav-tree" data-tree><ul role="list" class="tree tree-root">
 <li class="t-folder"><details open><summary><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>Projectos Universitarios</span></summary><ul role="list" class="tree">
 <li><a href="projects.html#ing-soft-web" data-pane="ing-soft-web">Ingeniería de Software para Aplicaciones Web</a></li>
@@ -660,7 +660,7 @@
 </section>
 </main>
 <nav class="taskbar" aria-label="Barra de tareas">
-<a class="tb-start" href="../" data-start aria-label="Inicio" aria-controls="start-menu" aria-expanded="false"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 9h9.5a15 15 0 0 1 0 30H7zM13.5 15.5v17h3a8.5 8.5 0 0 0 0-17z"/><path d="M29 9h6.5v23.5H42V39H29z"/></svg></a>
+<a class="tb-start" href="../" data-start aria-label="Inicio" aria-controls="start-menu" aria-expanded="false"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 9h9.5a15 15 0 0 1 0 30H7zM13.5 15.5v17h3a8.5 8.5 0 0 0 0-17z"/><path d="M29 9h6.5v23.5H42V39H29z"/></svg><svg class="i tb-glyph tb-glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><svg class="i tb-glyph tb-glyph-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
 <ul role="list" class="tb-apps">
 <li><a class="tb-app" href="../desktop/learning.html" data-app="learning"><img class="pi" src="../assets/img/app-learning.webp" width="256" height="256" alt="" decoding="async"><span class="vh" lang="en">Learning</span></a></li>
 <li><a class="tb-app" href="../desktop/projects.html" data-app="projects" aria-current="page"><img class="pi" src="../assets/img/app-projects.webp" width="256" height="256" alt="" decoding="async"><span class="vh" lang="en">Projects</span></a></li>

@@ -413,5 +413,15 @@
   "src": "assets/img/app-contact.webp",
   "w": 256,
   "h": 256
+ },
+ "formspree-logo": {
+  "src": "assets/img/formspree-logo.webp",
+  "w": 640,
+  "h": 165
+ },
+ "formspree-logo-dark": {
+  "src": "assets/img/formspree-logo-dark.webp",
+  "w": 640,
+  "h": 165
  }
 }

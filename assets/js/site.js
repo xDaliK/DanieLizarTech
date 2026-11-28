@@ -72,13 +72,26 @@
   /* ---------------------------------------------------------------- start menu */
   const startBtn = document.querySelector('[data-start]');
   const startMenu = document.querySelector('[data-start-menu]');
+  const startIsOpen = () => !!startMenu && !startMenu.hidden && !startMenu.classList.contains('is-closing');
   const setStart = (open, refocus = false) => {
     if (!startBtn || !startMenu) return;
-    startMenu.hidden = !open;
     startBtn.setAttribute('aria-expanded', String(open));
     document.documentElement.classList.toggle('start-open', open);
-    if (open) { const f = startMenu.querySelector('a'); if (f) f.focus(); }
-    else if (refocus) startBtn.focus();
+    if (open) {
+      startMenu.classList.remove('is-closing');
+      startMenu.hidden = false;
+      const f = startMenu.querySelector('a'); if (f) f.focus();
+      return;
+    }
+    if (startMenu.hidden) return;
+    const hide = () => { startMenu.classList.remove('is-closing'); if (startBtn.getAttribute('aria-expanded') === 'false') startMenu.hidden = true; };
+    if (reduce.matches) hide();
+    else {
+      startMenu.classList.add('is-closing');
+      startMenu.addEventListener('animationend', function done(e) { if (e.target !== startMenu) return; startMenu.removeEventListener('animationend', done); hide(); });
+      setTimeout(hide, 420);
+    }
+    if (refocus) startBtn.focus();
   };
   // Re-login: back to the desktop with every window closed, through the /login window again.
   document.querySelectorAll('[data-relogin]').forEach((b) => b.addEventListener('click', () => {
@@ -86,13 +99,13 @@
     location.assign(root.href);
   }));
   if (startBtn && startMenu) {
-    startBtn.addEventListener('click', (e) => { e.preventDefault(); setStart(startMenu.hidden); });
+    startBtn.addEventListener('click', (e) => { e.preventDefault(); setStart(!startIsOpen()); });
     startMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setStart(false); });
     document.addEventListener('pointerdown', (e) => {
-      if (!startMenu.hidden && !startMenu.contains(e.target) && !startBtn.contains(e.target)) setStart(false);
+      if (startIsOpen() && !startMenu.contains(e.target) && !startBtn.contains(e.target)) setStart(false);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !startMenu.hidden) { e.preventDefault(); e.stopImmediatePropagation(); setStart(false, true); }
+      if (e.key === 'Escape' && startIsOpen()) { e.preventDefault(); e.stopImmediatePropagation(); setStart(false, true); }
     }, true);
   }
 
@@ -260,6 +273,7 @@
       else { history.replaceState({}, '', page === 'home' ? root.href : location.href); if (tb) tb.focus(); }
     } else {
       w.classList.remove('is-min');
+      fitAbout(w);
       zoomFrom(w, tb);
       w.classList.add('is-entering');
       w.addEventListener('animationend', () => w.classList.remove('is-entering'), { once: true });
@@ -274,7 +288,23 @@
     w.style.setProperty('--slot', String(n % MAX));
   }
 
+  // About me fits one screen on desktops: when the window is too small for its text, the type scales down
+  // in small steps (--fit) until nothing is left below the fold.
+  function fitAbout(w) {
+    const body = w.querySelector('.body-about');
+    if (!body) return;
+    body.style.removeProperty('--fit');
+    if (!desk.matches || w.classList.contains('is-min')) return;
+    let f = 1;
+    while (body.scrollHeight > body.clientHeight + 1 && f > 0.72) { f = Math.round((f - 0.03) * 100) / 100; body.style.setProperty('--fit', String(f)); }
+  }
+  const fitAll = () => wins.forEach(fitAbout);
+  let fitTimer = 0;
+  addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 120); });
+  if (document.fonts) document.fonts.ready.then(fitAll);
+
   function setup(w) {
+    requestAnimationFrame(() => fitAbout(w));
     w.addEventListener('pointerdown', () => { if (wins[wins.length - 1] !== w || w.classList.contains('is-blurred')) front(w, { url: true }); });
     const max = w.querySelector('[data-maximise]');
     if (max) max.addEventListener('click', () => {
@@ -282,6 +312,7 @@
       w.classList.toggle('is-max', on);
       max.setAttribute('aria-pressed', String(on));
       max.setAttribute('aria-label', on ? max.dataset.labelOn : max.dataset.labelOff);
+      fitAbout(w);
     });
     const min = w.querySelector('[data-minimise]');
     if (min) min.addEventListener('click', () => setMin(w, !w.classList.contains('is-min')));
@@ -289,7 +320,7 @@
     const bar = w.querySelector('.win-bar');
     let drag = null;
     bar.addEventListener('pointerdown', (e) => {
-      if (!desk.matches || !fine.matches || e.button !== 0 || e.target.closest('a, button') || w.classList.contains('is-max') || w.classList.contains('is-min')) return;
+      if (!desk.matches || !fine.matches || e.button !== 0 || e.target.closest('a, button, input') || w.classList.contains('is-max') || w.classList.contains('is-min')) return;
       const r = w.getBoundingClientRect();
       const [tx = 0, ty = 0] = (w.dataset.pos || '0px 0px').split(' ').map(parseFloat);
       drag = { x: e.clientX, y: e.clientY, tx, ty, r };
@@ -383,7 +414,8 @@
     if (isNew) {
       zoomFrom(w, from);
       w.classList.add('is-entering');
-      w.addEventListener('animationend', () => w.classList.remove('is-entering'), { once: true });
+      w.addEventListener('animationend', () => { w.classList.remove('is-entering'); fitAbout(w); }, { once: true });
+      w.querySelectorAll('.body-about img').forEach((i) => { if (!i.complete) i.addEventListener('load', () => fitAbout(w), { once: true }); });
     }
     if (push) history.pushState({ app }, '', urlFor(w, pane));
     focusInto(w, pane);
