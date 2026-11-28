@@ -1,0 +1,11 @@
+Fuentes del sitio (SIL Open Font License 1.1, licencias en este directorio)
+
+dlt-grotesk.woff2
+  Versión modificada de Mona Sans (c) 2022 The Mona Sans Project Authors, https://github.com/github/mona-sans
+  Modificaciones: subconjunto latin-1 + puntuación, ejes limitados (wght 400-850, wdth 100-120).
+  Renombrada a "DLT Grotesk" porque "Mona" es Reserved Font Name. Licencia: OFL-mona-sans.txt
+
+dlt-serif.woff2, dlt-serif-italic.woff2
+  Versión modificada de Source Serif 4 (c) Adobe, https://github.com/adobe-fonts/source-serif
+  Modificaciones: subconjunto latin-1 + puntuación, opsz fijado en 18, wght 400-700.
+  Renombrada a "DLT Serif" porque "Source" es Reserved Font Name. Licencia: OFL-source-serif-4.txt

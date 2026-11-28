@@ -1,0 +1,417 @@
+{
+ "resources/DanielLizarteCaceres_Curriculum2025_mobile1.png": {
+  "src": "assets/img/DanielLizarteCaceres_Curriculum2025_mobile1.webp",
+  "w": 1240,
+  "h": 1754
+ },
+ "resources/DanielLizarteCaceres_Curriculum2025_mobile2.png": {
+  "src": "assets/img/DanielLizarteCaceres_Curriculum2025_mobile2.webp",
+  "w": 1240,
+  "h": 1754
+ },
+ "resources/aiw.png": {
+  "src": "assets/img/aiw.webp",
+  "w": 540,
+  "h": 462
+ },
+ "resources/alg_lineal.png": {
+  "src": "assets/img/alg_lineal.webp",
+  "w": 256,
+  "h": 243
+ },
+ "resources/apr_auto.png": {
+  "src": "assets/img/apr_auto.webp",
+  "w": 674,
+  "h": 370
+ },
+ "resources/bachillerato_i.jpg": {
+  "src": "assets/img/bachillerato_i.webp",
+  "w": 900,
+  "h": 900
+ },
+ "resources/bachillerato_ii.png": {
+  "src": "assets/img/bachillerato_ii.webp",
+  "w": 1200,
+  "h": 795
+ },
+ "resources/bases_datos_i.png": {
+  "src": "assets/img/bases_datos_i.webp",
+  "w": 616,
+  "h": 405
+ },
+ "resources/bases_datos_ii.png": {
+  "src": "assets/img/bases_datos_ii.webp",
+  "w": 618,
+  "h": 404
+ },
+ "resources/calculo_i.png": {
+  "src": "assets/img/calculo_i.webp",
+  "w": 584,
+  "h": 427
+ },
+ "resources/calculo_ii.png": {
+  "src": "assets/img/calculo_ii.webp",
+  "w": 637,
+  "h": 579
+ },
+ "resources/com_ingles.png": {
+  "src": "assets/img/com_ingles.webp",
+  "w": 612,
+  "h": 408
+ },
+ "resources/compila.png": {
+  "src": "assets/img/compila.webp",
+  "w": 500,
+  "h": 375
+ },
+ "resources/contasol.png": {
+  "src": "assets/img/contasol.webp",
+  "w": 192,
+  "h": 128
+ },
+ "resources/cripto_ii.png": {
+  "src": "assets/img/cripto_ii.webp",
+  "w": 516,
+  "h": 366
+ },
+ "resources/cuadromandos_icon.png": {
+  "src": "assets/img/cuadromandos_icon.webp",
+  "w": 192,
+  "h": 192
+ },
+ "resources/cybersec_i.png": {
+  "src": "assets/img/cybersec_i.webp",
+  "w": 433,
+  "h": 577
+ },
+ "resources/cybersec_ii.png": {
+  "src": "assets/img/cybersec_ii.webp",
+  "w": 1200,
+  "h": 675
+ },
+ "resources/dis_alg_i.png": {
+  "src": "assets/img/dis_alg_i.webp",
+  "w": 892,
+  "h": 897
+ },
+ "resources/dis_alg_ii.png": {
+  "src": "assets/img/dis_alg_ii.webp",
+  "w": 250,
+  "h": 154
+ },
+ "resources/dis_fun_prog_i.png": {
+  "src": "assets/img/dis_fun_prog_i.webp",
+  "w": 402,
+  "h": 373
+ },
+ "resources/dockerlabs_i.png": {
+  "src": "assets/img/dockerlabs_i.webp",
+  "w": 576,
+  "h": 576
+ },
+ "resources/dockerlabs_ii.png": {
+  "src": "assets/img/dockerlabs_ii.webp",
+  "w": 160,
+  "h": 160
+ },
+ "resources/eda_i.png": {
+  "src": "assets/img/eda_i.webp",
+  "w": 1200,
+  "h": 1326
+ },
+ "resources/eda_ii.png": {
+  "src": "assets/img/eda_ii.webp",
+  "w": 606,
+  "h": 411
+ },
+ "resources/ent_com_virt_i.png": {
+  "src": "assets/img/ent_com_virt_i.webp",
+  "w": 460,
+  "h": 242
+ },
+ "resources/ent_com_virt_ii.png": {
+  "src": "assets/img/ent_com_virt_ii.webp",
+  "w": 225,
+  "h": 427
+ },
+ "resources/est.png": {
+  "src": "assets/img/est.webp",
+  "w": 583,
+  "h": 428
+ },
+ "resources/excel.png": {
+  "src": "assets/img/excel.webp",
+  "w": 192,
+  "h": 179
+ },
+ "resources/fisica_1.png": {
+  "src": "assets/img/fisica_1.webp",
+  "w": 420,
+  "h": 284
+ },
+ "resources/fisica_2.png": {
+  "src": "assets/img/fisica_2.webp",
+  "w": 385,
+  "h": 203
+ },
+ "resources/formspree_icon.png": {
+  "src": "assets/img/formspree_icon.webp",
+  "w": 640,
+  "h": 320
+ },
+ "resources/fotocv.png": {
+  "src": "assets/img/fotocv.webp",
+  "w": 720,
+  "h": 1280
+ },
+ "resources/gest_cares.png": {
+  "src": "assets/img/gest_cares.webp",
+  "w": 706,
+  "h": 353
+ },
+ "resources/gest_proy.png": {
+  "src": "assets/img/gest_proy.webp",
+  "w": 299,
+  "h": 299
+ },
+ "resources/google_cyber_ii.png": {
+  "src": "assets/img/google_cyber_ii.webp",
+  "w": 528,
+  "h": 528
+ },
+ "resources/google_cyber_iii.png": {
+  "src": "assets/img/google_cyber_iii.webp",
+  "w": 300,
+  "h": 298
+ },
+ "resources/graf_ord.png": {
+  "src": "assets/img/graf_ord.webp",
+  "w": 292,
+  "h": 172
+ },
+ "resources/icon_appia.png": {
+  "src": "assets/img/icon_appia.webp",
+  "w": 192,
+  "h": 192
+ },
+ "resources/icon_fisco.png": {
+  "src": "assets/img/icon_fisco.webp",
+  "w": 192,
+  "h": 256
+ },
+ "resources/icon_prodat.png": {
+  "src": "assets/img/icon_prodat.webp",
+  "w": 192,
+  "h": 192
+ },
+ "resources/ing_inter.png": {
+  "src": "assets/img/ing_inter.webp",
+  "w": 687,
+  "h": 363
+ },
+ "resources/ing_soft.png": {
+  "src": "assets/img/ing_soft.webp",
+  "w": 671,
+  "h": 372
+ },
+ "resources/ing_soft_web.png": {
+  "src": "assets/img/ing_soft_web.webp",
+  "w": 690,
+  "h": 361
+ },
+ "resources/intel_art.png": {
+  "src": "assets/img/intel_art.webp",
+  "w": 220,
+  "h": 220
+ },
+ "resources/intro_prog.png": {
+  "src": "assets/img/intro_prog.webp",
+  "w": 1200,
+  "h": 675
+ },
+ "resources/intro_tic.png": {
+  "src": "assets/img/intro_tic.webp",
+  "w": 898,
+  "h": 116
+ },
+ "resources/iot_i.JPG": {
+  "src": "assets/img/iot_i.webp",
+  "w": 585,
+  "h": 250
+ },
+ "resources/iot_ii.JPG": {
+  "src": "assets/img/iot_ii.webp",
+  "w": 585,
+  "h": 135
+ },
+ "resources/kpi_icon.png": {
+  "src": "assets/img/kpi_icon.webp",
+  "w": 192,
+  "h": 192
+ },
+ "resources/magerit_icon.png": {
+  "src": "assets/img/magerit_icon.webp",
+  "w": 192,
+  "h": 102
+ },
+ "resources/mat_discreta.png": {
+  "src": "assets/img/mat_discreta.webp",
+  "w": 460,
+  "h": 449
+ },
+ "resources/met_num.png": {
+  "src": "assets/img/met_num.webp",
+  "w": 537,
+  "h": 389
+ },
+ "resources/microsoft_sqlserver.png": {
+  "src": "assets/img/microsoft_sqlserver.webp",
+  "w": 192,
+  "h": 192
+ },
+ "resources/org_comp.png": {
+  "src": "assets/img/org_comp.webp",
+  "w": 123,
+  "h": 123
+ },
+ "resources/prob.png": {
+  "src": "assets/img/prob.webp",
+  "w": 499,
+  "h": 499
+ },
+ "resources/prog_obj.png": {
+  "src": "assets/img/prog_obj.webp",
+  "w": 800,
+  "h": 1463
+ },
+ "resources/prog_paral.png": {
+  "src": "assets/img/prog_paral.webp",
+  "w": 450,
+  "h": 338
+ },
+ "resources/redes.png": {
+  "src": "assets/img/redes.webp",
+  "w": 516,
+  "h": 560
+ },
+ "resources/redes_in_i.png": {
+  "src": "assets/img/redes_in_i.webp",
+  "w": 341,
+  "h": 218
+ },
+ "resources/redes_in_ii.png": {
+  "src": "assets/img/redes_in_ii.webp",
+  "w": 190,
+  "h": 368
+ },
+ "resources/rgpd_icon.png": {
+  "src": "assets/img/rgpd_icon.webp",
+  "w": 192,
+  "h": 192
+ },
+ "resources/sis_dist.png": {
+  "src": "assets/img/sis_dist.webp",
+  "w": 1200,
+  "h": 675
+ },
+ "resources/sist_int_i.png": {
+  "src": "assets/img/sist_int_i.webp",
+  "w": 1200,
+  "h": 436
+ },
+ "resources/sist_int_ii.png": {
+  "src": "assets/img/sist_int_ii.webp",
+  "w": 1200,
+  "h": 454
+ },
+ "resources/so.png": {
+  "src": "assets/img/so.webp",
+  "w": 400,
+  "h": 390
+ },
+ "resources/sys_i.png": {
+  "src": "assets/img/sys_i.webp",
+  "w": 320,
+  "h": 181
+ },
+ "resources/tall_tec_music_i.png": {
+  "src": "assets/img/tall_tec_music_i.webp",
+  "w": 666,
+  "h": 375
+ },
+ "resources/tall_tec_music_ii.png": {
+  "src": "assets/img/tall_tec_music_ii.webp",
+  "w": 707,
+  "h": 353
+ },
+ "resources/tall_tec_music_iii.png": {
+  "src": "assets/img/tall_tec_music_iii.webp",
+  "w": 460,
+  "h": 460
+ },
+ "resources/teoria_comp_i.png": {
+  "src": "assets/img/teoria_comp_i.webp",
+  "w": 400,
+  "h": 192
+ },
+ "resources/teoria_comp_ii.png": {
+  "src": "assets/img/teoria_comp_ii.webp",
+  "w": 850,
+  "h": 425
+ },
+ "resources/tfg_i.png": {
+  "src": "assets/img/tfg_i.webp",
+  "w": 1200,
+  "h": 568
+ },
+ "resources/tnlp.png": {
+  "src": "assets/img/tnlp.webp",
+  "w": 666,
+  "h": 375
+ },
+ "resources/upf_info_i.png": {
+  "src": "assets/img/upf_info_i.webp",
+  "w": 702,
+  "h": 116
+ },
+ "resources/upf_info_ii.png": {
+  "src": "assets/img/upf_info_ii.webp",
+  "w": 1200,
+  "h": 675
+ },
+ "resources/videojuegos.png": {
+  "src": "assets/img/videojuegos.webp",
+  "w": 673,
+  "h": 380
+ },
+ "resources/learning.png": {
+  "src": "assets/img/app-learning.webp",
+  "w": 256,
+  "h": 256
+ },
+ "resources/projects.png": {
+  "src": "assets/img/app-projects.webp",
+  "w": 256,
+  "h": 256
+ },
+ "resources/experience.png": {
+  "src": "assets/img/app-experience.webp",
+  "w": 256,
+  "h": 256
+ },
+ "resources/resume.png": {
+  "src": "assets/img/app-resume.webp",
+  "w": 256,
+  "h": 256
+ },
+ "resources/aboutme.png": {
+  "src": "assets/img/app-aboutme.webp",
+  "w": 256,
+  "h": 256
+ },
+ "resources/contact.png": {
+  "src": "assets/img/app-contact.webp",
+  "w": 256,
+  "h": 256
+ }
+}
