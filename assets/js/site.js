@@ -231,7 +231,6 @@
     el.focus({ preventScroll: true });
     const panes = w.querySelector('[data-panes]');
     if (desk.matches) { if (panes) panes.scrollTop = 0; }
-    else if (el !== w) el.scrollIntoView({ block: 'start' });
     else scrollTo(0, 0);
   }
 
@@ -468,7 +467,7 @@
       const shown = showPane(w, p);
       front(w);
       history.pushState({ app: w.dataset.app }, '', urlFor(w, p));
-      if (shown && shown.dataset.pane) { shown.setAttribute('tabindex', '-1'); shown.focus({ preventScroll: true }); if (!desk.matches) shown.scrollIntoView({ block: 'start' }); }
+      if (shown && shown.dataset.pane) { shown.setAttribute('tabindex', '-1'); shown.focus({ preventScroll: true }); if (!desk.matches) scrollTo(0, 0); }
       return;
     }
     const u = new URL(a.href, location.href);
