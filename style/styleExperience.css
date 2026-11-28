@@ -1,0 +1,1022 @@
+/* CSS  By Daniel Lizarte Cáceres */
+
+/* General Structure */
+body, html {
+    height: 100%;
+    margin: 0;
+    
+}
+
+h1{
+    color:yellow;
+}
+
+/* Body Experience */
+body#initExperience {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background:url("../resources/wallpaper_tech.png"),  linear-gradient(to top,#0a1b2a 15%, #0f2e46 40%,#1e3f66 60%, #3a5d7e 80%,#58a7c7 100% );
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    overflow: hidden; 
+    
+}
+
+div#container_window_info{
+    display: block;
+    width: 65vw; 
+    height: 45vw; 
+    background-image: url("../resources/window_info.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    z-index:1;
+
+}
+
+#container_bar_experience {
+    display: flex;
+    align-items: flex-start;
+    width: 80vw; 
+    height: 4vw; 
+    
+    margin-top:0.35%;
+}
+
+#title_experience {
+    width: 20vw; 
+    height: 2vw;
+    font-size: 2vw; 
+    font-style: italic;
+    color: white;
+    margin-top: 0.8%;
+    margin-left:5%
+}
+
+#button_back {
+    width: 7vw; 
+    height: 2.5vw;
+    font-size: 1.5vw; 
+    font-style: italic;
+    color: black;
+    margin-top: 0.8%; 
+    margin-left: 41%; 
+    display:none;
+    border: 0.2vw solid black;
+    padding:0.1vw;
+}
+
+
+#info_content_container_1 {
+    
+    width: 62.8vw;
+    height: 38.3vw;
+    margin-left: 1.6%;
+    margin-right: 2%;
+    overflow-y: none; 
+    background-color:rgb(255, 255, 255);
+    margin-top:1.66%;
+    z-index:2;
+     
+}
+
+.text_info_content{
+    color:black;
+    font-size:2vw;
+
+}
+
+#bar_menu_info{
+    display:block;
+    height:100%;
+    width:30%;
+    background-color: #c7ffff;
+   
+
+}
+
+#bar_menu_explorer{
+    height: 0.1vw;
+    margin-left:5%;
+    font-family:'Gill Sans' ;
+    
+}
+
+
+details {
+    
+   
+    padding-left: 0.2vw;
+    margin-bottom: 0.5em;
+    font-size:2vw;
+
+}
+
+details > summary {
+    display: block;
+    cursor: pointer;
+    color: blue;
+    padding-top:5%;
+    border-left: 0.3vw solid #000;
+    font-size:1.5vw;
+    padding-left: 1vw;
+    height:1%;
+    font-style: italic;
+    font-weight: bold ;
+    
+}
+
+details > ul {
+    display:block;
+    margin-left: 1vw;
+    padding-left: 1vw;
+    padding-top: 0.5vw;
+    list-style-type: none;
+    font-size: 1.25vw;
+    
+    
+}
+
+details ul li {
+    font-size:1.2vw;
+}
+
+details ul li span{
+    cursor: pointer;
+}
+
+
+details > ul > li::before {
+    content: '📄 ';
+}
+
+details[open] > ul > li::before {
+    content: '📄 ';
+}
+
+details > summary::before {
+    content: '📁 ';
+}
+
+
+#div_content{
+    background-color: #e2fdfd;
+    margin-left:30%;
+    width: 70%;
+    height: 100%;
+    margin-top:-61%;
+
+}
+
+#init_experience{
+    position: absolute;
+    padding-top: 20%;
+    margin-left:14%;
+    margin-top: -10%;
+    z-index: 1;
+}
+
+
+#title_experience_area{
+    text-align: center; 
+    font-size:5vw; 
+    margin:0;
+    font-family: 'Times New Roman', Times, serif;
+    color:#b2ba42;
+    font-weight: bolder;
+}
+
+#init_text_experience{
+    text-align: center; 
+    font-size:5vw; 
+    margin:0;
+}
+
+#img_laptop_web{
+    width: 10vw; 
+    height: 10vw;
+
+}
+
+
+#div_prodat{
+    position: absolute;
+    margin-top:0%;
+    display: none;
+    background-color: #e2fdfd;
+    width: 44.15vw;
+    height:38.3vw;
+    z-index: 1;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch; 
+}
+
+
+#div_prodat::-webkit-scrollbar{
+    width: 8px;
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+
+#div_prodat::-webkit-scrollbar-thumb{
+    background-color: rgba(0, 0, 0, 0.4); 
+    border-radius: 4px;
+}
+
+#prodat_title{
+    font-size:3.5vw; 
+    color: rgb(68, 131, 248); 
+    font-weight: bold; 
+    font-family: 'Times New Roman', Times, serif; 
+    margin:0; 
+    padding-left:3%; 
+    width: 25vw;
+}
+
+#prodat_contrato_title {
+    font-size: 1.5vw;
+    color: rgb(68, 131, 248);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    padding-right: 2%;
+    width: 50%;
+    height: 5%;
+    margin: 0; 
+    text-align: right;
+}
+
+#p_prodat_tareas{
+    padding-top:2%; 
+    padding-left:2%; 
+    padding-right:2%; 
+    text-align: justify; 
+    font-size:1vw; 
+    margin:0;
+    
+}
+
+#p_prodat_habs{
+    padding-top:2%; 
+    padding-left:2%; 
+    padding-right:2%; 
+    text-align: justify; 
+    font-size:1vw; 
+    line-height: 1.7vw; 
+    margin:0; 
+}
+
+#button_prodat{
+    font-family: 'Times New Roman' Times, serif; 
+    font-weight: bold; 
+    color:blue; 
+    font-style: italic; 
+    padding:2%; 
+    font-size: 2vw; 
+    padding-top: 10%;
+}
+
+#img_prodat_1 {
+    margin-left: 83.1%;
+    margin-top: -83%;
+    width: 6.5vw;
+    height: 6vw;
+}
+
+#img_prodat_2 {
+    margin-left: 76%;
+    margin-top: -30%;
+    width: 9vw;
+    height: 5vw;
+}
+
+#img_prodat_3 {
+    margin-left: 83.5%;
+    margin-top: -66%;
+    width: 6vw;
+    height: 6vw;
+}
+
+#div_appia{
+    position: absolute;
+    margin-top:0%;
+    display: none;
+    background-color: #e2fdfd;
+    width: 44.15vw;
+    height:38.3vw;
+    z-index: 1;
+}
+
+#appia_title{
+    font-size:3.5vw; 
+    color: rgb(158, 230, 132); 
+    font-weight: bold; 
+    font-family: 'Times New Roman', Times, serif; 
+    margin:0; 
+    padding-left:3%; 
+    width: 25vw;
+}
+
+#appia_contrato_title{
+    font-size:1.5vw; 
+    color: rgb(129, 189, 107); 
+    font-weight: bold; 
+    font-family: 'Times New Roman', Times, serif;  
+    padding-right:2%; 
+
+    height: 5%; 
+    margin:0; 
+    text-align: right;
+
+}
+
+#p_appia_tareas{
+    padding-top:2%; 
+    padding-left:2%; 
+    padding-right:2%; 
+    text-align: justify; 
+    font-size:1vw; 
+    margin:0;
+    
+}
+
+#p_appia_habs{
+    padding-top:2%; 
+    padding-left:2%; 
+    padding-right:2%; 
+    text-align: justify; 
+    font-size:1vw; 
+    line-height: 1.7vw; 
+    margin:0; 
+}
+
+#button_appia{
+    font-family: 'Times New Roman' Times, serif; 
+    font-weight: bold; 
+    color:blue; 
+    font-style: italic; 
+    padding:2%; 
+    font-size: 2vw; 
+    padding-top: 10%;
+}
+
+#div_fisco{
+    position: absolute;
+    margin-top:0%;
+    display: none;
+    background-color: #e2fdfd;
+    width: 44.15vw;
+    height:38.3vw;
+    z-index: 1;
+}
+
+
+#button_fisco{
+    font-family: 'Times New Roman', Times, serif; 
+    font-weight: bold; 
+    color:blue; 
+    font-style: italic; 
+    padding:2%; 
+    font-size: 2vw; 
+    margin-top:30%;
+    cursor: pointer;
+}
+
+#img_appia_1{
+    margin-left: 80%; 
+    margin-top:-55%; 
+    width: 6vw; 
+    height: 6vw; 
+
+}
+
+#img_appia_2{
+    margin-left: 65%; 
+    margin-top:-30%; 
+    width: 6vw; 
+    height: 6vw;
+}
+
+#button_fisco_text{
+    font-family: 'Times New Roman', Times, serif; 
+    font-weight: bold; 
+    color:blue; 
+    font-style: italic; 
+    font-size: 2vw; 
+    cursor: pointer; 
+    margin-left:20%;
+}
+
+#fisco_title{
+    font-size:3.5vw; 
+    color: rgb(36, 91, 193); 
+    font-weight: bold; 
+    font-family: 'Times New Roman', Times, serif; 
+    margin-bottom:1%; 
+    padding-left:3%; 
+    width: 25vw;
+}
+
+#fisco_contrato_title {
+    font-size:1.5vw; 
+    color: rgb(36, 91, 193); 
+    font-weight: bold; 
+    font-family: 'Times New Roman',  Times, serif; 
+    padding-right:2%; 
+    height: 5%; 
+    margin:0; 
+    text-align: right;
+
+
+}
+
+#p_fisco_tareas{
+    padding-top:2%; 
+    padding-left:2%; 
+    padding-right:2%;
+    text-align: justify;
+    font-size:1.2vw; 
+    margin:0; 
+    line-height: 2vw;
+}
+
+#p_fisco_habs{
+    padding-top:2%; 
+    padding-left:2%; 
+    padding-right:2%; 
+    text-align: justify; 
+    font-size:1.2vw; 
+    line-height: 1.7vw; 
+    margin:0; 
+    line-height: 2.3vw;
+}
+
+
+#img_fisco_1{
+    margin-left: 77%; 
+    margin-top:-65%; 
+    width: 9vw; 
+    height: 6vw; 
+}
+
+#img_fisco_2{
+    margin-left: 77%; margin-top:-35%; width: 7vw; height: 6vw;
+}
+
+
+
+ 
+/* For Vertical Mobile/Tablet */
+@media only screen and (max-width: 900px) and (max-height: 900px) and (orientation: portrait), 
+       only screen and (max-width: 900px) and  (orientation: portrait) {
+
+
+        div#container_window_info{
+            display: block;
+            width: 65vw; 
+            height: 95vw; 
+            font-size:2.15vw;
+            background-image: url("../resources/window_info_mobile.png");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: absolute;
+            
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%) scale(1.5); 
+            overflow: hidden;
+            z-index:1;
+        
+        }
+
+        #init_experience {
+            
+            padding-top:0%;
+            margin-top: 37%;
+
+           
+        }
+
+        #container_bar_experience{
+            margin-top:-0.3%;
+            font-size:2.15vw;
+           
+        }
+
+        #img_laptop_web{
+            width: 15vw; 
+            height: 15vw;
+            margin-left:-5%;
+        
+        }
+
+  
+
+        #button_back {
+            width: 10vw;
+            height: 4.2vw;
+            font-size: 2.15vw;
+            font-style: italic;
+            color: black;
+            margin-top: 0.2%;
+            margin-left: 37.67%;
+            padding: 0%;
+            display: none;
+            border: 0.3vw solid rgb(0, 128, 105);
+        }
+
+
+        #info_content_container_1 {
+    
+            display:flex;
+            width: 61.8vw;
+            height: 90vw;
+            margin-left: 2.25%;
+            margin-right: 2%;
+            overflow-y: scroll; 
+            background-color:#dbf6fe;
+            margin-top:0.7%;
+            z-index:2;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-size:2.15vw;
+            overflow: hidden; 
+            
+             
+        }
+        
+        #div_content{
+            background-color: #e2fdfd;
+            margin-left:0%;
+            width: 70%;
+            height: 100%;
+            margin-top:0%;
+        
+        }
+
+
+        #title_experience_area{
+            margin-left:-30%;
+        }
+
+        #init_text_experience{
+            font-size:6vw;
+        }
+
+        ::-webkit-scrollbar {
+            -webkit-appearance: none;
+        }
+
+        #div_prodat,
+        #div_appia,
+        #div_fisco{
+            height: 59%;
+            overflow-y: scroll;
+            font-size:2.2vw;  
+            -webkit-overflow-scrolling: touch; 
+        } 
+
+        
+        #div_prodat::-webkit-scrollbar,
+        #div_appia::-webkit-scrollbar,
+        #div_fisco::-webkit-scrollbar{
+            width: 4px;
+            background-color: rgba(255, 0, 0, 0.1);
+        }
+
+        #div_prodat::-webkit-scrollbar-thumb,
+        #div_appia::-webkit-scrollbar-thumb,
+        #div_fisco::-webkit-scrollbar-thumb{
+            background-color: rgba(0, 0, 0, 0.4); 
+            border-radius: 4px;
+        }
+
+        /* PRODAT MOBILE */
+
+        #prodat_title{
+            font-size:3vw; 
+            color: rgb(68, 131, 248); 
+            font-weight: bold; 
+            font-family: 'Times New Roman', Times, serif; 
+            margin:0; 
+            padding-left:3%; 
+            width: 30vw;
+            margin-top:3%;
+        }
+        
+
+        #p_prodat_tareas{
+            font-size:2.2vw;
+            padding-right: 4%;
+            
+        }
+
+        #div_prodat{
+            position: absolute;
+            margin-top:0%;
+            display: none;
+            background-color: #e2fdfd;
+            width: 44.15vw;
+            height:95%;
+            z-index: 1;
+
+        }
+
+        #p_prodat_habs{
+            padding-top:2%; 
+            padding-left:2%; 
+            padding-right: 4%; 
+            text-align: justify; 
+            font-size:2.15vw; 
+            line-height: 3vw; 
+            margin:0; 
+        }
+
+        #img_prodat_1 {
+            margin-left: 31.1%;
+            margin-top: -1%;
+            width: 15.5vw;
+            height: 15vw;
+        }
+
+        #img_prodat_2 {
+            margin-left: 6%;
+            margin-top: 10%;
+            width: 20vw;
+            height: 11vw;
+        }
+
+        #img_prodat_3 {
+            margin-left: 66%;
+            margin-top: -39%;
+            width: 12vw;
+            height: 12vw;
+        }
+
+        #prodat_contrato_title {
+            color: rgb(68, 131, 248);
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            padding-right: 4%;
+            width: 150%;
+            height: 5%;
+            margin: 0; 
+            text-align: right;
+            font-size:2.15vw;
+        }
+
+        /* APPIA MOBILE */
+
+        #appia_title{
+            font-size:3vw; 
+            color: rgb(129, 189, 107); 
+            font-weight: bold; 
+            font-family: 'Times New Roman', Times, serif; 
+            margin:0; 
+            padding-left:6%; 
+            width: 40vw;
+        }
+
+        #appia_contrato_title {
+            color: rgb(129, 189, 107); 
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            padding-right: 4%;
+            width: 150%;
+            height: 5%;
+            margin: 0; 
+            font-size:2.15vw;
+            text-align: right;
+        }
+
+        #div_appia{
+            position: absolute;
+            margin-top:0%;
+            display: none;
+            background-color: #e2fdfd;
+            width: 44.15vw;
+            height:95%;
+            z-index: 1;
+        }
+
+
+        #p_appia_tareas{
+            font-size:2.2vw;
+            padding-right: 4%;
+        }
+
+        #p_appia_habs{
+            padding-top:2%; 
+            padding-left:2%; 
+            padding-right: 4%;
+            text-align: justify; 
+            font-size:2.15vw; 
+            line-height: 3vw; 
+            margin:0; 
+        }
+
+        #img_appia_1 {
+            margin-left: 58.1%;
+            margin-top: 4%;
+            width: 15.5vw;
+            height: 15vw;
+        }
+    
+        #img_appia_2 {
+            margin-left: 6%;
+            margin-top: -40%;
+            width: 18vw;
+            height: 15vw;
+        }
+    
+        #img_appia_3 {
+            margin-left: 66%;
+            margin-top: -39%;
+            width: 12vw;
+            height: 12vw;
+        }
+
+
+
+        /* FISCO MOBILE */
+
+        #fisco_title {
+            font-size: 3.5vw;
+            color: rgb(36, 91, 193);
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 1%;
+            padding-left: 3%;
+            width: 25vw;
+            margin-top: 3.25%;
+        }
+
+        #p_fisco_tareas{
+            font-size:2.2vw;
+            line-height: 2.7vw;
+            padding-right: 4%;
+        }
+
+        #div_fisco{
+            position: absolute;
+            margin-top:0%;
+            display: none;
+            background-color: #e2fdfd;
+            width: 44.15vw;
+            height:95%;
+            z-index: 1;
+        }
+
+        #p_fisco_habs{
+            padding-top:2%; 
+            padding-left:2%; 
+            padding-right: 4%;
+            text-align: justify; 
+            font-size:2.15vw; 
+            line-height: 3vw; 
+            margin:0; 
+        }
+
+        #img_fisco_1 {
+            margin-left: 6%;
+            margin-top: 11%;
+            width: 19vw;
+            height: 12vw;
+        }
+
+        #img_fisco_2 {
+            margin-left: 60%;
+            margin-top: -44%;
+            width: 12vw;
+            height: 10vw;
+        }
+
+
+
+        #button_fisco{
+            font-size: 2.2vw;
+            margin-left:-10%; 
+            cursor: pointer;
+            
+        }
+
+        #button_fisco_text{
+
+            font-family: 'Times New Roman', Times, serif; 
+            font-weight: bold; 
+            color:blue; 
+            font-style: italic; 
+            font-size: 2.2vw; 
+            margin-left:10%;
+            cursor: pointer; 
+
+            
+        }
+
+        #fisco_contrato_title {
+            color: rgb(68, 131, 248);
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            padding-right: 4%;
+            width: 200%;
+            height: 5%;
+            margin: 0; 
+            text-align: right;
+            font-size:2.2vw;
+        }
+
+       
+
+
+
+     
+
+}
+
+
+/*For Horizontal Mobile*/
+@media only screen and (min-width: 600px) and (max-width: 950px) and (orientation: landscape) {
+    
+    div#container_window_info{
+        transform: translate(-50%, -50%) scale(0.83);
+    }
+
+    #button_fisco{
+        font-size: 1.75vw; 
+        cursor: pointer;
+    }
+
+    #button_fisco_text{
+
+        font-family: 'Times New Roman', Times, serif; 
+        font-weight: bold; 
+        color:blue; 
+        font-style: italic; 
+        font-size: 1.65vw; 
+        margin-left:16%;
+        cursor: pointer; 
+
+        
+    }
+
+    #prodat_contrato_title{
+        font-size:1.25vw;
+        
+    }
+
+    #p_prodat_tareas {
+        
+        font-size: 1.8vw;
+       
+    }
+
+    #p_prodat_habs {
+        padding-top:0.5%;
+        font-size: 1.8vw;
+        line-height: 2.7vw;
+    }
+
+
+    #img_prodat_1 {
+        margin-left: 74.1%;
+        margin-top: -12%;
+        width: 9.5vw;
+        height: 8.5vw;
+    }
+
+    #img_prodat_2 {
+        margin-top: -35%;
+        margin-left: 32%;
+        width: 15vw;
+        height: 8vw;
+    }
+
+
+    #img_prodat_3 {
+        margin-left: -65%;
+        margin-top: -7%;
+        width: 9vw;
+        height: 9vw;
+    }
+
+    #appia_title {
+        font-size: 3.25vw;
+    }
+
+    #appia_contrato_title{
+        font-size:1.2vw;
+        
+    }
+
+    #p_appia_tareas {
+        padding-top:0.25%;
+        font-size: 1.8vw;
+    }
+
+    #p_appia_habs {
+        padding-top:0.5%;
+        font-size: 1.8vw;
+        line-height: 2.7vw;
+    }
+
+    #img_appia_1 {
+        margin-top: -33%;
+        margin-left: 85%;
+    }
+
+    #img_appia_2 {
+        margin-left: 70%;
+        margin-top: -30%;
+        width: 6vw;
+        height: 6vw;
+    }
+
+    #p_fisco_tareas {
+        padding-top:0.25%;
+        font-size: 1.8vw;
+        line-height: 2.7vw;
+    }
+
+    #p_fisco_habs {
+        padding-top:0.5%;
+        font-size: 1.8vw;
+        line-height: 2.7vw;
+    }
+
+    #img_fisco_1 {
+        margin-left: 78%;
+        margin-top: -83%;
+        width: 9vw;
+        height: 6vw;
+    }
+
+    #img_fisco_2 {
+        margin-left: 82%;
+        margin-top: -44%;
+        width: 7vw;
+        height: 6vw;
+    }
+
+    #div_fisco,  #div_appia, 
+    #div_prodat{
+        height: 85%;
+        overflow-y: scroll;
+        font-size:2.2vw;  
+        -webkit-overflow-scrolling: touch; 
+    } 
+
+    #div_fisco::-webkit-scrollbar, 
+    #div_appia::-webkit-scrollbar, 
+    #div_prodat::-webkit-scrollbar {
+        width: 4px;
+        background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    #div_fisco::-webkit-scrollbar-thumb, 
+    #div_appia::-webkit-scrollbar-thumb, 
+    #div_prodat::-webkit-scrollbar-thumb{
+        background-color: rgba(0, 0, 0, 0.4); 
+        border-radius: 4px;
+    }
+
+
+
+}
+
+/* For Horizontal Tablet */
+@media only screen and (min-width: 768px) and (max-width: 2100px) and (max-height: 1300px) and (orientation: landscape) {
+
+    #button_fisco{
+        font-size: 1.75vw; 
+        cursor: pointer;
+    
+        
+    }
+
+    #button_fisco_text{
+
+        font-family: 'Times New Roman', Times, serif; 
+        font-weight: bold; 
+        color:blue; 
+        font-style: italic; 
+        font-size: 1.65vw; 
+        margin-left:16%;
+        cursor: pointer; 
+
+        
+    }
+
+
+    #prodat_contrato_title{
+        font-size:1.25vw;
+        
+    }
+}
