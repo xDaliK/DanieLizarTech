@@ -46,8 +46,10 @@
   /* ---------------------------------------------------------------- boot: the /login window, about 2 s, skippable, once per session */
   if (d.classList.contains('booting')) {
     const bar = document.querySelector('.boot-bar');
-    const DURATION = 1900;
-    let start = null; let done = false;
+    const DURATION = 1500;
+    // Counted from the start of the page load (rAF times are relative to it), so the first visit, which waits
+    // for the script to download, lasts as long as a re-login, which finds everything cached.
+    let start = 0; let done = false;
     const finish = () => {
       if (done) return; done = true;
       if (bar) bar.value = 100;
@@ -59,7 +61,6 @@
     };
     const tick = (t) => {
       if (done) return;
-      if (start === null) start = t;
       const p = Math.min(1, (t - start) / DURATION);
       if (bar) bar.value = Math.round(p * 100);
       if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 120);
