@@ -91,7 +91,7 @@ Escala en uso:
 | Título de ventana | `--text-lg` 1.375rem, **cursiva** | 850 | −.01em |
 | Barra de la tarjeta | 1.5rem, **cursiva** | 850 | −.01em |
 | Rótulo de icono | `--text-md` 1.125rem | 700, 104 % | — |
-| Cuerpo de lectura | `--text-body` 1.125rem, Serif | 400 | 1.62, medida 68ch |
+| Cuerpo de lectura | `--text-body` 1.125rem, Serif | 400 | 1.62, a todo el ancho de la ventana (decisión del propietario, 2026-11-28) |
 | Interfaz | `--text-ui` 1rem | 400–650 | 1.3 |
 | Secundario / reloj | `--text-sm` .9375rem / `--text-xs` .8125rem | 600 | cifras tabulares |
 

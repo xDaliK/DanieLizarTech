@@ -87,6 +87,35 @@ def export_app_icons() -> None:
     path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def export_formspree_logo() -> None:
+    """Contact logo without its empty margin, plus a dark-theme twin whose near-black wordmark is
+    recoloured light (the teal mark is untouched), so no white plate is needed behind it."""
+    path = OUT / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    with Image.open(ROOT / "resources" / "formspree_icon.png") as im:
+        im = ImageOps.exif_transpose(im).convert("RGBA")
+        x0, y0, x1, y1 = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+        pad = 8
+        im = im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+        if im.width > 640:
+            im = im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS)
+        dark = im.copy()
+        px = dark.load()
+        for y in range(dark.height):
+            for x in range(dark.width):
+                r, g, b, a = px[x, y]
+                if a and max(r, g, b) < 120 and max(r, g, b) - min(r, g, b) < 40:
+                    px[x, y] = (234, 246, 250, a)
+        for name, img in (("formspree-logo", im), ("formspree-logo-dark", dark)):
+            img.save(OUT / f"{name}.webp", "WEBP", quality=90, method=6)  # no metadata written
+            manifest[name] = {"src": f"assets/img/{name}.webp", "w": img.width, "h": img.height}
+            print(f"{name}.webp: {img.width}x{img.height}")
+    path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     import sys
-    export_app_icons() if "--apps" in sys.argv else main()
+    if "--apps" in sys.argv:
+        export_app_icons(); export_formspree_logo()
+    else:
+        main(); export_formspree_logo()

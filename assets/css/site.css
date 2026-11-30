@@ -424,10 +424,6 @@ html.wm .panes > .home.is-active { display: grid; }
 .dl-btn { min-height: 60px; padding: var(--space-3) var(--space-5); flex-wrap: wrap; column-gap: var(--space-2); row-gap: 0; text-align: left; }
 .dl-btn span { line-height: 1.25; }
 .dl-emoji { font-size: .9em; }
-/* CV download: only «Descargar PDF Móviles» shows; the name and title stay as its accessible name */
-.pdf-alt-cv .dl-btn { width: auto; min-height: 44px; padding: 0 var(--space-4); font-size: var(--text-ui); }
-.pdf-alt-cv .dl-btn > span:not(:nth-last-of-type(2)):not(.dl-emoji) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.pdf-alt-cv .dl-btn > .dl-emoji { display: none; }
 .on-phone { display: none; }
 
 /* ------------------------------------------------------------------ About me */
@@ -447,7 +443,7 @@ html.wm .panes > .home.is-active { display: grid; }
 .about-contact .ci { width: 26px; height: 26px; flex: none; }
 .about-contact .colon { margin-left: calc(-1 * var(--space-2)); color: var(--ink-2); }
 .about-text h2 { font-weight: 800; font-stretch: var(--semi-wide); font-size: var(--text-h2); line-height: 1; letter-spacing: -.025em; margin-bottom: var(--space-5); }
-.about-bio { font-family: var(--font-text); font-size: 1.1875rem; line-height: var(--leading-body); }
+.about-bio { font-family: var(--font-text); font-size: 1.1875rem; line-height: var(--leading-body); text-align: justify; hyphens: auto; }
 .about-links { margin-top: var(--space-6); display: grid; gap: var(--space-1); font-size: var(--text-md); }
 .about-links li { display: flex; gap: var(--space-2); align-items: center; min-height: var(--target); }
 .about-links a { font-weight: 700; color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -503,8 +499,14 @@ html.wm .panes > .home.is-active { display: grid; }
 .cv { flex: 1; display: flex; flex-direction: column; padding: var(--space-6); }
 .cv.has-frame { padding: 0; }
 .cv.has-frame > .pdf-frame { border-radius: 0; }
-.cv-pages { display: grid; gap: var(--space-3); margin: var(--space-5) auto 0; width: 100%; max-width: 820px; }
+.cv-pages { display: grid; gap: var(--space-3); margin: 0 auto; width: 100%; max-width: 820px; }
 .cv-pages img { width: 100%; border-radius: var(--radius-s); background: var(--plate); box-shadow: 0 0 0 1px var(--line); }
+/* CV download: a small tab on top of the first page's right edge, outside the page so it never covers the text */
+.cv-dl { justify-self: end; margin-right: var(--space-4); margin-bottom: calc(-1 * var(--space-3)); display: grid; place-items: center; width: 48px; height: 36px;
+  border-radius: var(--radius-s) var(--radius-s) 0 0; background: var(--accent); color: var(--on-accent);
+  transition: background-color var(--dur-1) linear, scale var(--dur-1) var(--ease); }
+.cv-dl:hover { background: var(--chrome); color: var(--on-chrome); }
+.cv-dl .i { width: 18px; height: 18px; }
 
 /* ------------------------------------------------------------------ 404 */
 .body-nf { display: grid; place-content: center; padding: var(--space-8) var(--space-7); }
@@ -592,7 +594,6 @@ html.wm .panes > .home.is-active { display: grid; }
   .icon::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--chevron); border-top: 2px solid var(--chevron); rotate: 45deg; }
   :root { --tb-h: 56px; }
   .on-wide { display: none; } .on-phone { display: inline; }
-  .pdf-alt-cv { text-align: center; }
   .tb-apps { display: none; }
   .taskbar { display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; align-items: center; gap: 0; padding: 0 var(--space-2); }
   .tb-sys { display: contents; }
@@ -632,6 +633,19 @@ html.wm .panes > .home.is-active { display: grid; }
   .jobs .n-name { font-size: var(--text-sm); overflow-wrap: anywhere; }
   .jobs .n-sub { grid-column: auto; font-size: var(--text-xs); }
   html.wm .win-experience .body-panes.has-detail > .win-nav { display: block; }
+  /* section list view: the section title first, its subsections underneath */
+  html.wm .body-panes { display: flex; flex-direction: column; }
+  html.wm .body-panes:not(.has-detail) > .panes { order: -1; padding-bottom: var(--space-2); }
+  html.wm .body-panes:not(.has-detail) .home { min-height: 0; }
+  html.wm .body-panes:not(.has-detail) > .panes { padding-top: var(--space-4); }
+  /* compact section header: small icon on the left, title and notes beside it */
+  .home { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon title" "icon notes"; align-items: center; justify-items: start;
+    gap: var(--space-1) var(--space-4); text-align: left; }
+  .home .area-icon { grid-area: icon; width: 64px; height: 64px; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .22)); }
+  .home:not(:has(.area-legend, .area-more)) { grid-template-areas: "icon title"; }
+  .home .area-title { grid-area: title; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.25rem); }
+  .home .area-title span { display: inline; }
+  .home .area-legend, .home .area-more { grid-area: notes; justify-content: flex-start; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); }
   .panes { padding: var(--space-6) var(--space-5) var(--space-9); overflow: visible; }
   .pane, .panes > .pane, .r-sec { scroll-margin-top: calc(var(--bar-h) + 64px); }
   .pane-head { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
@@ -639,7 +653,6 @@ html.wm .panes > .home.is-active { display: grid; }
   .pane-meta span { white-space: normal; }
   .prose, .pane-head, .about-text, .r-main, .r-files a, .area-legend, .area-more { overflow-wrap: anywhere; min-width: 0; }
   .prose pre { max-width: 100%; overflow-x: auto; }
-  .home { min-height: 40svh; }
   .body-about, .body-contact { padding: var(--space-6) var(--space-5) var(--space-9); }
   .about, .reader .about { grid-template-columns: 1fr; gap: var(--space-6); }
   .about-card { display: grid; grid-template-columns: 132px 1fr; column-gap: var(--space-4); align-items: start; }

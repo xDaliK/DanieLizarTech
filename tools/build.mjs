@@ -47,6 +47,7 @@ const UI_ICON = {
   folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   relogin: '<path d="M12 3.5v7"/><path d="M7.2 6.3a7.5 7.5 0 1 0 9.6 0"/>',
+  apps: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
 };
 const icon = (name, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${UI_ICON[name]}</svg>`;
 // App glyphs: one 48-unit grid, two tones (a: primary, b: secondary) plus white detail (c).
@@ -128,7 +129,7 @@ ${name}
 }
 function taskbar(ctx, current) {
   return `<nav class="taskbar" aria-label="${esc(UI.taskbar)}">
-<a class="tb-start" href="${home(ctx)}" data-start aria-label="${esc(UI.start)}" aria-controls="start-menu" aria-expanded="false">${monogram()}</a>
+<a class="tb-start" href="${home(ctx)}" data-start aria-label="${esc(UI.start)}" aria-controls="start-menu" aria-expanded="false">${monogram()}${icon('apps', 'i tb-glyph tb-glyph-menu')}${icon('close', 'i tb-glyph tb-glyph-close')}</a>
 <ul role="list" class="tb-apps">${APPS.map((a) => `
 <li><a class="tb-app" href="${appHref(ctx, a.id)}" data-app="${a.id}"${a.id === current ? ' aria-current="page"' : ''}>${paint(ctx, a.id)}<span class="vh" lang="en">${esc(a.label)}</span></a></li>`).join('')}
 </ul>
@@ -144,16 +145,16 @@ function taskbar(ctx, current) {
 <ul role="list" class="start-apps">${APPS.map((a) => `
 <li><a class="start-app" href="${appHref(ctx, a.id)}" data-app="${a.id}"><span class="start-tile">${paint(ctx, a.id)}</span><span lang="en">${esc(a.label)}</span></a></li>`).join('')}
 </ul>
-<p class="start-foot"><a class="start-link" href="${ctx.root}lectura.html">${icon('reader')}<span>${esc(UI.reader)}</span></a><button class="start-link" type="button" data-relogin>${icon('relogin')}<span>${esc(UI.relogin)}</span></button></p>
+<p class="start-foot"><a class="start-link" href="${ctx.root}lectura.html">${icon('reader')}<span>${esc(UI.reader)}</span></a><button class="start-link" type="button" data-relogin>${icon('relogin')}<span class="on-wide">${esc(UI.relogin)}</span><span class="on-phone">${esc(UI.lock)}</span></button></p>
 </div>`;
 }
 
-function windowEl(ctx, { app, title, extra = '', bodyClass = '', body, pageTitle, managed = true }) {
+function windowEl(ctx, { app, title, extra = '', search = '', bodyClass = '', body, pageTitle, managed = true }) {
   const h = home(ctx);
   return `<section class="window win-${app}" id="w-${app}" data-app="${app}"${managed ? ` data-href="desktop/${app}.html"` : ''} data-title="${esc(pageTitle)}" aria-labelledby="w-${app}-t" tabindex="-1">
 <header class="win-bar">
 <a class="win-back" href="${h}" data-close aria-label="${esc(UI.backLabel)}" data-label-desk="${esc(UI.backLabel)}" data-label-list="${esc(UI.backToList)}">${icon('back')}<span>${esc(UI.back)}</span></a>
-${APP_ICON[app] ? `<span class="win-ico">${paint(ctx, app)}</span>` : ''}<h1 class="win-title" id="w-${app}-t" lang="en">${esc(title)}</h1>${extra}
+${APP_ICON[app] ? `<span class="win-ico">${paint(ctx, app)}</span>` : ''}<h1 class="win-title" id="w-${app}-t" lang="en">${esc(title)}</h1>${extra}${search}
 <div class="win-ctl">${managed ? `
 <button type="button" class="win-btn" data-minimise aria-expanded="true" aria-label="${esc(UI.minimise)}" data-label-off="${esc(UI.minimise)}" data-label-on="${esc(UI.restore)}">${icon('minimise')}</button>
 <button type="button" class="win-btn" data-maximise aria-pressed="false" aria-label="${esc(UI.maximise)}" data-label-off="${esc(UI.maximise)}" data-label-on="${esc(UI.restore)}">${icon('maximise')}</button>` : ''}
@@ -234,8 +235,7 @@ function panesApp(ctx, app, m) {
     ? `<ul role="list" class="jobs">${m.nav.map((n) => `
 <li><a href="${app}.html#${slug(n.id)}" data-pane="${slug(n.id)}">${img(ctx, n.logo, { lazy: false })}<span class="n-name">${n.name.replace(/\s+/g, ' ')}</span>${n.sub ? `<span class="n-sub">${n.sub.replace(/\s+/g, ' ')}</span>` : ''}</a></li>`).join('')}
 </ul>`
-    : `${searchBox(app, m.searchPlaceholder)}
-<div class="nav-tree" data-tree>${tree(m.nav, app)}</div>
+    : `<div class="nav-tree" data-tree>${tree(m.nav, app)}</div>
 ${results}
 <script type="application/json" data-search-index>${JSON.stringify(SEARCH[app]).replace(/</g, '\\u003c')}</script>`;
   return `<nav class="win-nav" aria-labelledby="w-${app}-t">
@@ -274,7 +274,7 @@ function aboutBody(ctx, idp = '') {
 function contactBody(ctx, idp = 'f') {
   const c = CONTACT;
   return `<div class="contact">
-<p class="contact-logo">${img(ctx, c.logo, { lazy: idp !== 'f' })}</p>
+<p class="contact-logo">${['formspree-logo', 'formspree-logo-dark'].map((k, i) => `<img class="${i ? 'logo-dark' : 'logo-light'}" src="${ctx.root}${IMG[k].src}" width="${IMG[k].w}" height="${IMG[k].h}" alt=""${idp !== 'f' ? ' loading="lazy"' : ''} decoding="async">`).join('')}</p>
 <form class="form" action="${c.action}" method="${c.method}" target="_top">
 <div class="field"><label for="${idp}-email">${c.email.label}</label><input id="${idp}-email" type="email" name="${c.email.name}" placeholder="${esc(c.email.placeholder)}" autocomplete="email" required></div>
 <div class="field"><label for="${idp}-message">${c.message.label}</label><textarea id="${idp}-message" name="${c.message.name}" placeholder="${esc(c.message.placeholder)}" rows="7" required></textarea></div>
@@ -285,11 +285,12 @@ function contactBody(ctx, idp = 'f') {
 
 function resumeBody(ctx, reader = false) {
   const r = RESUME;
-  const pages = `<div class="cv-pages">${r.pages.map((p) => img(ctx, p.src, { alt: p.alt })).join('')}</div>`;
-  if (reader) return `<div class="cv">${pdfAlt(ctx, r.mobile.href, r.mobile.lines, 'pdf-alt-cv')}${pages}</div>`;
+  const dl = `<a class="cv-dl" href="${ctx.root}${res(r.mobile.href)}" download aria-label="${esc(UI.downloadCv)}" title="${esc(UI.downloadCv)}">${icon('download')}</a>`;
+  const pages = `<div class="cv-pages">${dl}${r.pages.map((p) => img(ctx, p.src, { alt: p.alt })).join('')}</div>`;
+  if (reader) return `<div class="cv">${pages}</div>`;
   return `<div class="cv">
 <div class="pdf-frame" data-pdf="${ctx.root}${res(r.pdf)}" data-title="${esc(r.mobile.lines[1])}"></div>
-<div class="pdf-alt-wrap">${pdfAlt(ctx, r.mobile.href, r.mobile.lines, 'pdf-alt-cv')}${pages}</div>
+<div class="pdf-alt-wrap">${pages}</div>
 </div>`;
 }
 
@@ -298,8 +299,10 @@ const WIN = {
   contact: (ctx) => ({ title: strip(CONTACT.title), bodyClass: 'body-contact', body: contactBody(ctx) }),
   resume: (ctx) => ({ title: strip(RESUME.title), bodyClass: 'body-resume', body: resumeBody(ctx) }),
   experience: (ctx) => ({ title: EXP.title, bodyClass: 'body-panes', body: panesApp(ctx, 'experience', EXP) }),
-  learning: (ctx) => ({ title: LRN.title, bodyClass: 'body-panes', body: panesApp(ctx, 'learning', LRN) }),
-  projects: (ctx) => ({ title: PRJ.title, bodyClass: 'body-panes', body: panesApp(ctx, 'projects', PRJ),
+  learning: (ctx) => ({ title: LRN.title, bodyClass: 'body-panes', body: panesApp(ctx, 'learning', LRN), search: `
+${searchBox('learning', LRN.searchPlaceholder)}` }),
+  projects: (ctx) => ({ title: PRJ.title, bodyClass: 'body-panes', body: panesApp(ctx, 'projects', PRJ), search: `
+${searchBox('projects', PRJ.searchPlaceholder)}`,
     extra: `\n${PRJ.titleLinks.map((l) => `<a class="win-link" href="${l.href}" target="_blank" rel="noopener">${l.html}${icon('external')}</a>`).join('')}` }),
 };
 
