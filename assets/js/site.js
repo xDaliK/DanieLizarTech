@@ -27,6 +27,19 @@
     syncTheme();
   }));
 
+  /* ---------------------------------------------------------------- contact: copy the address (delegated: windows load later) */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b || !navigator.clipboard) return;
+    navigator.clipboard.writeText(b.dataset.copy).then(() => {
+      if (!b.dataset.label) b.dataset.label = b.textContent;
+      b.textContent = b.dataset.done;
+      b.classList.add('is-done');
+      clearTimeout(b.copyTimer);
+      b.copyTimer = setTimeout(() => { b.textContent = b.dataset.label; b.classList.remove('is-done'); }, 1800);
+    }).catch(() => { /* clipboard blocked: the address is still a visible mailto link */ });
+  });
+
   /* ---------------------------------------------------------------- clock: real local time in the taskbar */
   const clock = document.querySelector('[data-clock]');
   if (clock) {

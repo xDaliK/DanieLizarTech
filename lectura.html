@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lhn9T6o1jxMRaGiA55ASX4/bagq7bCu6dqwU/aLanvQ='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; form-action https://formspree.io; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lhn9T6o1jxMRaGiA55ASX4/bagq7bCu6dqwU/aLanvQ='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <title>Vista de lectura | DanieLizarTech</title>
@@ -2277,12 +2277,13 @@
 <section class="r-sec" id="r-contact" aria-labelledby="r-contact-t">
 <h2 id="r-contact-t" lang="en">/Contact</h2>
 <div class="contact">
-<p class="contact-logo"><img class="logo-light" src="assets/img/formspree-logo.webp" width="640" height="165" alt="" loading="lazy" decoding="async"><img class="logo-dark" src="assets/img/formspree-logo-dark.webp" width="640" height="165" alt="" loading="lazy" decoding="async"></p>
-<form class="form" action="https://formspree.io/f/xbllvydj" method="POST" target="_top">
-<div class="field"><label for="r-email">Email:</label><input id="r-email" type="email" name="email" placeholder="Introduce Email..." autocomplete="email" required></div>
-<div class="field"><label for="r-message">Mensaje:</label><textarea id="r-message" name="message" placeholder="Introduce Mensaje..." rows="7" required></textarea></div>
-<p><button class="btn" type="submit"><span>Enviar Mensaje</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>
-</form>
+<article class="letter" aria-labelledby="r-letter-t">
+<span class="letter-stamp" role="img" aria-label="Sello de correo aéreo"><svg class="ci" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="a" x="5" y="10" width="38" height="28" rx="4.5"/><path class="c" d="M8.5 13.5L24 25.2l15.5-11.7v4.6L24 29.8 8.5 18.1z"/></svg></span>
+<h2 class="letter-title" id="r-letter-t">Mándame un email</h2>
+<p class="letter-row"><span class="letter-k">Para</span><a class="letter-to" href="mailto:danielizartech@gmail.com">danielizartech@gmail.com</a><button class="letter-copy" type="button" data-copy="danielizartech@gmail.com" data-done="¡Copiado!" aria-live="polite">Copiar</button></p>
+<div class="letter-row letter-row-subj"><span class="letter-k" id="r-letter-subj">Asunto</span><ul role="list" class="letter-subjects" aria-labelledby="r-letter-subj"><li><a href="mailto:danielizartech@gmail.com?subject=Oferta%20de%20trabajo">Oferta de trabajo</a></li><li><a href="mailto:danielizartech@gmail.com?subject=Colaborar%20en%20un%20proyecto">Colaborar en un proyecto</a></li><li><a href="mailto:danielizartech@gmail.com?subject=Tengo%20una%20pregunta">Tengo una pregunta</a></li><li><a href="mailto:danielizartech@gmail.com?subject=Solo%20pasaba%20a%20saludar">Solo pasaba a saludar</a></li><li><a class="is-plain" href="mailto:danielizartech@gmail.com">Escribir sin asunto</a></li></ul></div>
+</article>
+<a class="card-li" href="https://www.linkedin.com/in/daniel-lizarte-cáceres-a90b30240/" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="a" cx="24" cy="16.5" r="8.5"/><path class="b" d="M8 42c0-8.8 7.2-15 16-15s16 6.2 16 15z"/></svg><span class="cl-text"><span class="cl-kicker">¿Prefieres LinkedIn?</span><span class="cl-name">Daniel Lizarte Cáceres</span></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>
 </div>
 </section>
 </main>

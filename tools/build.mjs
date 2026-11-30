@@ -71,7 +71,7 @@ const EARLY = "(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}
 const EARLY_HASH = crypto.createHash('sha256').update(EARLY).digest('base64');
 const CSP = [
   "default-src 'none'", `script-src 'self' 'sha256-${EARLY_HASH}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'",
-  "connect-src 'self'", "frame-src 'self'", "form-action https://formspree.io", "base-uri 'none'", 'upgrade-insecure-requests',
+  "connect-src 'self'", "frame-src 'self'", "form-action 'none'", "base-uri 'none'", 'upgrade-insecure-requests',
 ].join('; ');
 
 function head(ctx, title) {
@@ -271,15 +271,19 @@ function aboutBody(ctx, idp = '') {
 </div>`;
 }
 
-function contactBody(ctx, idp = 'f') {
+// Contact: an airmail letter. No form, so the site collects nothing: each subject is a mailto link
+// that opens the visitor's own mail app; LinkedIn sits apart as a calling card.
+function contactBody(ctx, idp = '') {
   const c = CONTACT;
+  const mail = (s) => `mailto:${c.email}${s ? `?subject=${encodeURIComponent(s)}` : ''}`;
   return `<div class="contact">
-<p class="contact-logo">${['formspree-logo', 'formspree-logo-dark'].map((k, i) => `<img class="${i ? 'logo-dark' : 'logo-light'}" src="${ctx.root}${IMG[k].src}" width="${IMG[k].w}" height="${IMG[k].h}" alt=""${idp !== 'f' ? ' loading="lazy"' : ''} decoding="async">`).join('')}</p>
-<form class="form" action="${c.action}" method="${c.method}" target="_top">
-<div class="field"><label for="${idp}-email">${c.email.label}</label><input id="${idp}-email" type="email" name="${c.email.name}" placeholder="${esc(c.email.placeholder)}" autocomplete="email" required></div>
-<div class="field"><label for="${idp}-message">${c.message.label}</label><textarea id="${idp}-message" name="${c.message.name}" placeholder="${esc(c.message.placeholder)}" rows="7" required></textarea></div>
-<p><button class="btn" type="submit"><span>${c.submit}</span>${icon('arrow')}</button></p>
-</form>
+<article class="letter" aria-labelledby="${idp}letter-t">
+<span class="letter-stamp" role="img" aria-label="${esc(c.stamp)}">${appIcon('contact', 'ci')}</span>
+<h2 class="letter-title" id="${idp}letter-t">${c.headline}</h2>
+<p class="letter-row"><span class="letter-k">${c.to}</span><a class="letter-to" href="${mail()}">${c.email}</a><button class="letter-copy" type="button" data-copy="${esc(c.email)}" data-done="${esc(c.copied)}" aria-live="polite">${c.copy}</button></p>
+<div class="letter-row letter-row-subj"><span class="letter-k" id="${idp}letter-subj">${c.subject}</span><ul role="list" class="letter-subjects" aria-labelledby="${idp}letter-subj">${c.subjects.map((s) => `<li><a href="${mail(s)}">${s}</a></li>`).join('')}<li><a class="is-plain" href="${mail()}">${c.write}</a></li></ul></div>
+</article>
+<a class="card-li" href="${c.linkedin.href}" target="_blank" rel="noopener">${appIcon('aboutme', 'ci')}<span class="cl-text"><span class="cl-kicker">${c.linkedin.kicker}</span><span class="cl-name">${c.linkedin.name}</span></span>${icon('external')}</a>
 </div>`;
 }
 
@@ -382,7 +386,7 @@ ${sec('experience', EXP.title, EXP.panes.map((p) => pane(ctx, 'experience', p, {
 ${sec('learning', LRN.title, `<p class="area-legend">${LRN.area.lines.slice(2).map((l) => `<span>${legend(l)}</span>`).join(' ')}</p>\n${flat(LRN.nav, LRN.panes, 'learning')}`)}
 ${sec('projects', PRJ.title, `<p class="area-more">${PRJ.area.lines.slice(2).join(' ')} ${PRJ.area.links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.html}${icon('external')}</a>`).join(' ')}</p>\n${flat(PRJ.nav, PRJ.panes, 'projects')}`)}
 ${sec('resume', strip(RESUME.title), resumeBody(ctx, true))}
-${sec('contact', strip(CONTACT.title), contactBody(ctx, 'r'))}
+${sec('contact', strip(CONTACT.title), contactBody(ctx, 'r-'))}
 </main>
 </body>
 </html>

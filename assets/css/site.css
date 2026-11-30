@@ -463,36 +463,58 @@ html.wm .panes > .home.is-active { display: grid; }
   .win-aboutme .about-links { margin-top: clamp(10px, 2.2vh, 32px); gap: 0; font-size: calc(var(--text-md) * var(--fit, 1)); }
   .win-aboutme .about-links li { min-height: calc(36px * var(--fit, 1)); }
 }
-/* Contact fits one screen on desktops too: spacing, logo and message box follow the window's height */
-@media (min-width: 64em) {
-  .win-contact .body-contact { padding: clamp(16px, 3vh, 48px) var(--space-7); }
-  .win-contact .contact-logo img { height: clamp(48px, 8vh, 76px); }
-  .win-contact .form { margin-top: clamp(10px, 2.4vh, 32px); gap: clamp(10px, 2vh, 24px); }
-  .win-contact .field { gap: var(--space-1); }
-  .win-contact .field textarea { height: clamp(90px, 100svh - 520px, 240px); min-height: 0; }
+/* ------------------------------------------------------------------ Contact: an airmail letter + a calling card (no form: nothing is collected) */
+.body-contact { display: grid; align-content: center; padding: var(--space-7); }
+.contact { width: 100%; max-width: 600px; margin-inline: auto; display: grid; gap: var(--space-4); }
+/* the envelope: airmail stripes around the edge, paper inside */
+.letter { position: relative; padding: 10px; border-radius: var(--radius);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--surface) 14px 22px, var(--icon-b) 22px 36px, var(--surface) 36px 44px); }
+.letter > * { position: relative; }
+.letter::before { content: ""; position: absolute; inset: 10px; border-radius: calc(var(--radius) - 6px); background: var(--surface-2); }
+.letter > :not(.letter-stamp) { margin-inline: var(--space-5); }
+.letter-title { margin-top: var(--space-5); padding-right: 84px; font-weight: 820; font-stretch: var(--semi-wide); font-size: clamp(1.375rem, 1rem + 1.2vw, 1.75rem);
+  line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; min-height: 58px; /* the Para row (and its Copiar button) starts below the stamp */ }
+/* the stamp: perforated edge, slightly crooked, straightens on hover */
+.letter-stamp { position: absolute; top: 22px; right: 22px; display: grid; place-items: center; width: 64px; height: 74px; background: var(--surface);
+  rotate: 4deg; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .18));
+  -webkit-mask: radial-gradient(circle 3.5px at 50% 50%, #0000 97%, #000) -4px -4px / 9px 9px round, linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  mask: radial-gradient(circle 3.5px at 50% 50%, #0000 97%, #000) -4px -4px / 9px 9px round, linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  transition: rotate var(--dur-2) var(--ease-out); }
+.letter:hover .letter-stamp { rotate: 0deg; }
+.letter-stamp .ci { width: 40px; height: 40px; }
+.letter-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin-top: var(--space-4); padding-bottom: var(--space-2);
+  border-bottom: 1px dashed var(--line); }
+.letter-k { flex: none; width: 4.5em; color: var(--ink-2); font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.letter-to { font-weight: 750; font-size: var(--text-md); color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--icon-b); overflow-wrap: anywhere; }
+.letter-to:hover { color: var(--accent); }
+.letter-copy { display: none; margin-left: auto; min-height: 32px; padding: 0 var(--space-3); border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--ink);
+  font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: background-color var(--dur-1) linear, color var(--dur-1) linear; }
+.js .letter-copy { display: inline-flex; align-items: center; }
+.letter-copy:hover, .letter-copy.is-done { background: var(--accent); color: var(--on-accent); }
+/* subject row: the options sit right in the row; the last row has no rule and closes the letter */
+.letter-row-subj { align-items: flex-start; margin-bottom: var(--space-5); padding-bottom: 0; border-bottom: 0; }
+.letter-row-subj .letter-k { line-height: var(--target); } /* level with the first line of pills */
+.letter-subjects { flex: 1 1 16em; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.letter-subjects a { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 var(--space-4); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font-weight: 650; text-decoration: none; box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color var(--dur-1) linear, color var(--dur-1) linear, translate var(--dur-1) var(--ease); }
+.letter-subjects a:hover { background: var(--accent); color: var(--on-accent); box-shadow: none; translate: 0 calc(-2px * var(--move)); }
+.letter-subjects .is-plain { background: transparent; color: var(--ink-2); box-shadow: none; border: 1px dashed var(--icon-b); }
+/* the calling card */
+.card-li { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius);
+  background: var(--surface-2); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--dur-1) linear; }
+.card-li:hover { background: var(--accent-soft); }
+.card-li .ci { width: 40px; height: 40px; flex: none; }
+.cl-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.cl-kicker { color: var(--ink-2); font-size: var(--text-sm); font-weight: 650; }
+.cl-name { font-weight: 800; font-size: var(--text-md); overflow-wrap: anywhere; }
+.card-li > .i { width: 20px; height: 20px; flex: none; color: var(--accent); }
+@media (max-width: 63.99em) {
+  .letter > :not(.letter-stamp) { margin-inline: var(--space-4); }
+  .letter-stamp { top: 18px; right: 18px; width: 52px; height: 60px; }
+  .letter-stamp .ci { width: 32px; height: 32px; }
+  .letter-title { padding-right: 64px; min-height: 40px; }
 }
-
-/* ------------------------------------------------------------------ Contact */
-.body-contact { padding: var(--space-7); }
-.contact { max-width: 620px; margin-inline: auto; }
-.contact-logo { display: flex; justify-content: center; }
-.contact-logo img { height: 76px; width: auto; }
-.contact-logo .logo-dark { display: none; }
-:root[data-theme="dark"] .contact-logo .logo-light { display: none; }
-:root[data-theme="dark"] .contact-logo .logo-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .contact-logo .logo-light { display: none; }
-  :root:not([data-theme="light"]) .contact-logo .logo-dark { display: block; }
-}
-.form { margin-top: var(--space-6); display: grid; gap: var(--space-5); }
-.field { display: grid; gap: var(--space-2); }
-.field label { font-weight: 700; }
-.field input, .field textarea { width: 100%; min-height: 52px; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface-2); font-family: var(--font-ui); font-size: var(--text-md); transition: border-color var(--dur-1) linear; }
-.field input:hover, .field textarea:hover { border-color: var(--icon-b); }
-.field input:focus-visible, .field textarea:focus-visible { outline-offset: 0; }
-.field textarea { resize: vertical; }
-.field ::placeholder { color: var(--placeholder); font-family: var(--font-ui); font-weight: 400; opacity: 1; }
 
 /* ------------------------------------------------------------------ Resume */
 .body-resume { display: flex; flex-direction: column; }
