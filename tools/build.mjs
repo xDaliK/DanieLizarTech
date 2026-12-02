@@ -12,7 +12,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = (p) => path.join(ROOT, '_content', p);
 const json = (p) => JSON.parse(fs.readFileSync(C(p), 'utf8'));
 const html = (p) => fs.readFileSync(C(p), 'utf8').trim();
-const out = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+// No line ever ends in a hyphen: compounds (Científico-Tecnológico) in the visible text stay in one piece,
+// and a loose dash (Lab1 - Arduino) moves down with the word after it.
+const keepCompounds = (s) => { const [h, ...rest] = s.split(/(?=<body)/); let skip = false;
+  return [h, ...rest.map((b) => b.replace(/<[^>]*>|[^<]+/g, (t) => {
+    if (t[0] === '<') { if (/^<script/.test(t)) skip = true; else if (/^<\/script/.test(t)) skip = false; return t; }
+    return skip ? t : t.replace(/(?<=\s)[-–—]\s+\S+|[^\s>]*[^\s-]-[^\s-]\S*/g, (w) => `<span class="nb${w.length > 24 ? ' nb-long' : ''}">${w}</span>`);
+  }))].join(''); };
+const out = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, keepCompounds(s)); };
 
 const UI = json('ui-strings.json');
 const SITE = json('site.json');
@@ -45,6 +52,7 @@ const UI_ICON = {
   external: '<path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+  cap: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.5v4.3c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.3M21.5 9.5v5"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   relogin: '<path d="M12 3.5v7"/><path d="M7.2 6.3a7.5 7.5 0 1 0 9.6 0"/>',
   apps: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
@@ -74,6 +82,10 @@ const CSP = [
   "connect-src 'self'", "frame-src 'self'", "form-action 'none'", "base-uri 'none'", 'upgrade-insecure-requests',
 ].join('; ');
 
+// Versioned by content, so browsers never mix new pages with an old stylesheet or script.
+const ver = (p) => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, p))).digest('hex').slice(0, 10);
+const VER = { css: ver('assets/css/site.css'), js: ver('assets/js/site.js') };
+
 function head(ctx, title) {
   const r = ctx.root;
   return `<!doctype html>
@@ -87,9 +99,9 @@ function head(ctx, title) {
 <title>${esc(title)}</title>
 <link rel="icon" href="${r}resources/favicon.ico">
 <link rel="preload" href="${r}assets/fonts/dlt-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r}assets/css/site.css">
+<link rel="stylesheet" href="${r}assets/css/site.css?v=${VER.css}">
 <script>${EARLY}</script>
-<script src="${r}assets/js/site.js" defer></script>
+<script src="${r}assets/js/site.js?v=${VER.js}" defer></script>
 </head>`;
 }
 
@@ -208,7 +220,7 @@ function tree(nodes, app, depth = 0) {
   return `<ul role="list" class="tree${depth ? '' : ' tree-root'}">${nodes.map((n) => {
     if (n.type === 'folder') return `\n<li class="t-folder"><details${depth === 0 ? ' open' : ''}><summary>${icon('folder')}<span>${navLabel(n.label)}</span></summary>${tree(n.children, app, depth + 1)}</details></li>`;
     if (n.type === 'label') return `\n<li class="t-label">${navLabel(n.label)}</li>`;
-    return `\n<li><a href="${app}.html#${slug(n.id)}" data-pane="${slug(n.id)}">${navLabel(n.label)}</a></li>`;
+    return `\n<li><a href="${app}.html#${slug(n.id)}" data-pane="${slug(n.id)}"${n.featured ? ' class="is-featured"' : ''}>${n.featured ? icon('cap') : ''}${navLabel(n.label)}</a></li>`;
   }).join('')}\n</ul>`;
 }
 
@@ -291,7 +303,8 @@ function resumeBody(ctx, reader = false) {
   const r = RESUME;
   const dl = `<a class="cv-dl" href="${ctx.root}${res(r.mobile.href)}" download aria-label="${esc(UI.downloadCv)}" title="${esc(UI.downloadCv)}">${icon('download')}</a>`;
   const pages = `<div class="cv-pages">${dl}${r.pages.map((p) => img(ctx, p.src, { alt: p.alt })).join('')}</div>`;
-  if (reader) return `<div class="cv">${pages}</div>`;
+  // Reader: each page opens the PDF full size, and the download button carries its label (phones show it).
+  if (reader) return `<div class="cv"><div class="cv-pages">${dl.replace('</a>', `<span class="cv-dl-t">${esc(UI.downloadCv)}</span></a>`)}${r.pages.map((p) => `<a class="cv-page" href="${ctx.root}${res(r.pdf)}" target="_blank" rel="noopener">${img(ctx, p.src, { alt: p.alt })}</a>`).join('')}</div></div>`;
   return `<div class="cv">
 <div class="pdf-frame" data-pdf="${ctx.root}${res(r.pdf)}" data-title="${esc(r.mobile.lines[1])}"></div>
 <div class="pdf-alt-wrap">${pages}</div>
@@ -364,8 +377,8 @@ ${body}
     if (n.type === 'label') return `<p class="r-group-t r-group-sub">${navLabel(n.label)}</p>`;
     const p = panes.find((x) => x.id === slug(n.id));
     if (!p) return '';
-    return p.pdf ? `<ul role="list" class="r-files">${pane(ctx, app, p, { level: 3, reader: true })}</ul>` : pane(ctx, app, p, { level: 3, reader: true });
-  }).join('\n');
+    return p.pdf ? `<ul role="list" class="r-files">${pane(ctx, app, p, { level: 3, reader: true })}</ul>` : pane(ctx, app, p, { level: 3, reader: true }).replace('class="r-item"', n.featured ? 'class="r-item is-featured"' : 'class="r-item"');
+  }).join('\n').replace(/<\/ul>\s*<ul role="list" class="r-files">/g, '\n'); // files in a row share one list
   const toc = [['aboutme', strip(ABOUT.title)], ['experience', EXP.title], ['learning', LRN.title], ['projects', PRJ.title], ['resume', strip(RESUME.title)], ['contact', strip(CONTACT.title)]];
   return `${head(ctx, `${UI.reader} | DanieLizarTech`)}
 <body class="reader">

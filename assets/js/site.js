@@ -123,6 +123,61 @@
     }, true);
   }
 
+  /* ---------------------------------------------------------------- reader: subjects and projects fold into a list; the index stays
+     in view and marks the current section. Without JavaScript everything is simply open. */
+  if (page === 'reader') {
+    const toc = document.querySelector('.r-toc');
+    const strip = toc.querySelector('ul');
+    const links = [...toc.querySelectorAll('a')];
+    const secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+    let current = null;
+    const mark = () => {
+      let i = -1;
+      const y = toc.getBoundingClientRect().bottom + 32;
+      secs.forEach((s, n) => { if (s.getBoundingClientRect().top <= y) i = n; });
+      if (scrollY > 0 && scrollY + innerHeight >= d.scrollHeight - 2) i = secs.length - 1;
+      const a = links[i] || null;
+      if (a === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = a;
+      if (!a) { strip.scrollLeft = 0; return; }
+      a.setAttribute('aria-current', 'true');
+      strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    let queued = false;
+    addEventListener('scroll', () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; mark(); }); }, { passive: true });
+
+    const folds = [];
+    const setFold = (f, on) => {
+      f.item.classList.toggle('is-open', on);
+      f.btn.setAttribute('aria-expanded', String(on));
+      // until-found keeps folded text reachable by the browser's «find in page» where supported
+      if (on) f.body.removeAttribute('hidden'); else f.body.setAttribute('hidden', 'until-found');
+    };
+    const buildFolds = () => document.querySelectorAll('#r-learning .r-item, #r-projects .r-item').forEach((item, n) => {
+      const h = item.querySelector('.pane-head :is(h3, h4)');
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'r-fold';
+      btn.append(...h.childNodes); h.append(btn);
+      const body = document.createElement('div');
+      body.className = 'r-body'; body.id = `r-body-${n}`;
+      body.append(...[...item.children].filter((c) => !c.classList.contains('pane-head')));
+      item.append(body);
+      btn.setAttribute('aria-controls', body.id);
+      const f = { item, btn, body };
+      folds.push(f); setFold(f, false);
+      btn.addEventListener('click', () => setFold(f, btn.getAttribute('aria-expanded') !== 'true'));
+      body.addEventListener('beforematch', () => setFold(f, true));
+    });
+    buildFolds();
+    d.classList.add('r-folds');
+    addEventListener('resize', mark);
+    addEventListener('beforeprint', () => folds.forEach((f) => setFold(f, true)));
+    mark();
+    // Folding moves everything below: land again on the section the URL asks for.
+    if (location.hash) { const t = secs.find((s) => `#${s.id}` === location.hash); if (t) t.scrollIntoView(); }
+  }
+
   /* ---------------------------------------------------------------- window manager */
   // The launcher a window returns to: its taskbar button on a desktop, its home-screen icon on a phone.
   function launcherLink(app) {
@@ -309,7 +364,8 @@
     body.style.removeProperty('--fit');
     if (!desk.matches || w.classList.contains('is-min')) return;
     let f = 1;
-    while (body.scrollHeight > body.clientHeight + 1 && f > 0.72) { f = Math.round((f - 0.03) * 100) / 100; body.style.setProperty('--fit', String(f)); }
+    const about = body.querySelector('.about'); // its own overflow too, so the bottom padding survives
+    while ((body.scrollHeight > body.clientHeight + 1 || about.scrollHeight > about.clientHeight + 1) && f > 0.72) { f = Math.round((f - 0.03) * 100) / 100; body.style.setProperty('--fit', String(f)); }
   }
   const fitAll = () => wins.forEach(fitAbout);
   let fitTimer = 0;
