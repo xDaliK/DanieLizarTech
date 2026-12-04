@@ -1,11 +1,11 @@
 {
- "resources/DanielLizarteCaceres_Curriculum2025_mobile1.png": {
-  "src": "assets/img/DanielLizarteCaceres_Curriculum2025_mobile1.webp",
+ "resources/DanielLizarteCaceres_Curriculum2026_mobile1.png": {
+  "src": "assets/img/DanielLizarteCaceres_Curriculum2026_mobile1.webp",
   "w": 1240,
   "h": 1754
  },
- "resources/DanielLizarteCaceres_Curriculum2025_mobile2.png": {
-  "src": "assets/img/DanielLizarteCaceres_Curriculum2025_mobile2.webp",
+ "resources/DanielLizarteCaceres_Curriculum2026_mobile2.png": {
+  "src": "assets/img/DanielLizarteCaceres_Curriculum2026_mobile2.webp",
   "w": 1240,
   "h": 1754
  },
@@ -153,11 +153,6 @@
   "src": "assets/img/fisica_2.webp",
   "w": 385,
   "h": 203
- },
- "resources/formspree_icon.png": {
-  "src": "assets/img/formspree_icon.webp",
-  "w": 640,
-  "h": 320
  },
  "resources/fotocv.png": {
   "src": "assets/img/fotocv.webp",

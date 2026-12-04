@@ -60,9 +60,10 @@
   if (d.classList.contains('booting')) {
     const bar = document.querySelector('.boot-bar');
     const DURATION = 1500;
-    // Counted from the start of the page load (rAF times are relative to it), so the first visit, which waits
-    // for the script to download, lasts as long as a re-login, which finds everything cached.
-    let start = 0; let done = false;
+    // Always fills from empty: time is counted from the first frame the bar is drawn (on a first visit the script
+    // arrives late, and counting from the page load showed it half full), and each frame adds at most a frame's
+    // worth, so a stall while the page loads pauses the bar instead of making it jump.
+    let last = -1; let elapsed = 0; let done = false;
     const finish = () => {
       if (done) return; done = true;
       if (bar) bar.value = 100;
@@ -74,8 +75,10 @@
     };
     const tick = (t) => {
       if (done) return;
-      const p = Math.min(1, (t - start) / DURATION);
-      if (bar) bar.value = Math.round(p * 100);
+      if (last >= 0) elapsed += Math.min(t - last, 34);
+      last = t;
+      const p = Math.min(1, elapsed / DURATION);
+      if (bar) bar.value = p * 100;
       if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 120);
     };
     requestAnimationFrame(tick);
